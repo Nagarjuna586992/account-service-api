@@ -1,0 +1,35 @@
+<configuration>
+
+    <springProperty scope="context"
+                    name="appName"
+                    source="spring.application.name"/>
+
+    <appender name="JSON"
+              class="ch.qos.logback.core.ConsoleAppender">
+
+        <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">
+            <providers>
+                <timestamp/>
+                <pattern>
+                    <pattern>
+                        {
+                        "level":"%level",
+                        "service":"${appName:-account-service}",
+                        "traceId":"%X{traceId}",
+                        "logger":"%logger{36}",
+                        "message":"%message"
+                        }
+                    </pattern>
+                </pattern>
+                <arguments/>
+                <stackTrace/>
+            </providers>
+        </encoder>
+
+    </appender>
+
+    <root level="INFO">
+        <appender-ref ref="JSON"/>
+    </root>
+
+</configuration>
